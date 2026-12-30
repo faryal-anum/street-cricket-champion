@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Street Cricket Champion — Play the Chase</title>
+<meta name="description" content="A playable street cricket chase in your browser: 12 balls, 3 wickets, read the delivery and time your drive, pull, cut or defence under floodlights.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>🏏 Street Cricket Champion</h1>
+    <p class="tagline">12 balls. 3 wickets. One chase under the floodlights.</p>
+  </header>
+
+  <section class="scorebug" aria-live="polite">
+    <div class="score-main"><span id="score">0/0</span></div>
+    <div class="score-meta">
+      <div id="need">Need — off 12 balls</div>
+      <div id="balls" class="balls"></div>
+      <div id="best" class="best"></div>
+    </div>
+    <label class="difficulty">Level
+      <select id="difficulty">
+        <option value="street">Street</option>
+        <option value="club" selected>Club</option>
+        <option value="stadium">Stadium</option>
+      </select>
+    </label>
+  </section>
+
+  <div class="stage">
+    <canvas id="game" width="960" height="540" aria-label="Street cricket game canvas"></canvas>
+    <div id="result" class="result"></div>
+  </div>
+
+  <p id="delivery" class="delivery">Read the delivery, time your shot.</p>
+  <p id="commentary" class="commentary">Welcome to the street final under lights!</p>
+
+  <section class="controls">
+    <button id="bowl" class="bowl">Bowl the first ball</button>
+    <div class="shots">
+      <button data-shot="drive" disabled>Drive <kbd>A</kbd></button>
+      <button data-shot="pull" disabled>Pull <kbd>S</kbd></button>
+      <button data-shot="cut" disabled>Cut <kbd>D</kbd></button>
+      <button data-shot="defend" disabled>Defend <kbd>F</kbd></button>
+    </div>
+    <div class="secondary">
+      <button id="restart">New chase</button>
+      <button id="share">Copy my score</button>
+    </div>
+  </section>
+
+  <section class="how">
+    <h2>How to play</h2>
+    <ul>
+      <li>Press <strong>Bowl</strong> (or Space). Watch the ball grow as it races toward you.</li>
+      <li>Pick the right shot for the delivery: <strong>drive</strong> straight balls and yorkers,
+          <strong>pull</strong> bouncers and leg-side balls, <strong>cut</strong> short wide balls,
+          <strong>defend</strong> when you must survive.</li>
+      <li>Timing is everything: swing as the ball reaches the glowing ring for boundaries.
+          Swing wild at a straight ball and your stumps are gone.</li>
+      <li>Chase the target in 12 balls with 3 wickets in hand. Higher levels bowl faster
+          and set bigger targets.</li>
+    </ul>
+  </section>
+
+  <footer>An original browser game by Faryal Anum · Software Engineer and Graphic Designer</footer>
+</main>
+<script src="src/game.js"></script>
+<script src="src/app.js"></script>
+</body>
+</html>
